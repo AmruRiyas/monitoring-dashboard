@@ -1,0 +1,113 @@
+:root {
+  /* Radiant Primary Palette - Professional Blue */
+  --primary: hsl(221, 83%, 53%);
+  --primary-hover: hsl(221, 83%, 45%);
+  --primary-glow: hsla(221, 83%, 53%, 0.15);
+
+  /* Backgrounds - Clean & Airy */
+  --bg-dark: hsl(210, 40%, 98%);
+  --bg-card: hsla(0, 0%, 100%, 0.85);
+  --bg-sidebar: hsla(210, 40%, 96%, 0.9);
+
+  /* Text - High Contrast Black */
+  --text-main: #000000;
+  --text-muted: #4a4a4a;
+  --text-dim: #737373;
+
+  /* Border & Accents */
+  --border-glow: hsla(221, 83%, 53%, 0.1);
+  --border-color: hsla(222, 47%, 12%, 0.08);
+  --glass-stroke: hsla(222, 47%, 12%, 0.05);
+
+  /* Radii */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+
+  /* Status Colors - Clean & Legible */
+  --status-ok: hsl(142, 71%, 40%);
+  --status-ok-bg: hsla(142, 71%, 45%, 0.1);
+  --status-warning: hsl(38, 92%, 40%);
+  --status-warning-bg: hsla(38, 92%, 50%, 0.1);
+  --status-critical: hsl(0, 84%, 55%);
+  --status-critical-bg: hsla(0, 84%, 60%, 0.1);
+
+  /* Gradients */
+  --grad-primary: linear-gradient(135deg, var(--primary), hsl(250, 83%, 60%));
+  --grad-surface: linear-gradient(180deg, hsla(0, 0%, 100%, 0.8) 0%, hsla(0, 0%, 100%, 0.4) 100%);
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-dark);
+  background-image:
+    radial-gradient(circle at 0% 0%, hsla(221, 83%, 53%, 0.03) 0%, transparent 40%),
+    radial-gradient(circle at 100% 100%, hsla(221, 83%, 53%, 0.03) 0%, transparent 40%);
+  color: var(--text-main);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-stroke);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.02),
+    0 10px 15px -3px rgba(0, 0, 0, 0.04),
+    0 0 0 1px var(--glass-stroke);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: hsla(0, 0%, 100%, 0.6);
+  pointer-events: none;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Scrollbar Refinement */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsla(222, 47%, 12%, 0.1);
+  border-radius: 100px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsla(222, 47%, 12%, 0.2);
+}
